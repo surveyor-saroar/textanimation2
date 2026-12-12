@@ -1,4 +1,345 @@
-tById('step-label');
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scene 1 - Pure Text Kinetic Sequence (25s)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-color: #f7f7f5;
+      --ink: #111318;
+      --accent-blue: #1d4ed8;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-color);
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+    }
+
+    .text-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hud-top {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+      pointer-events: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hud-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(17, 19, 24, 0.14);
+    }
+
+    /* Pure Text Elements */
+    .line-ami-tomake {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 25px;
+      line-height: 25px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      will-change: left, top, transform, opacity;
+    }
+
+    .line-bhalobashi {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 25px;
+      line-height: 25px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      will-change: left, top, transform, opacity;
+    }
+
+    .line-keno {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 30px;
+      line-height: 30px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      will-change: left, top, transform, opacity;
+    }
+
+    .line-ki-bebapar {
+      position: absolute;
+      left: 110%;
+      top: 50%;
+      transform: translate(0, -50%);
+      font-size: 22px;
+      line-height: 22px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      will-change: left, top, transform, opacity;
+    }
+
+    .line-ekdom-kisu-nai {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 15px;
+      line-height: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      will-change: left, top, transform, opacity;
+    }
+
+    .line-koi-tomader {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      will-change: left, top, transform, opacity;
+    }
+
+    /* =====================================================================
+       25-SECOND PURE TEXT TIMELINE
+       0.0s - 5.0s   : "আমি তোমাকে" ও "ভালোবাসি" (25px) পাশাপাশি আসে
+       5.0s - 10.0s  : জাম্প দিয়ে ওপরে উঠে যায়; নিচ থেকে "কেন ?" (30px) ওপরে আসে
+       10.0s - 13.0s : "কেন ?" বামে (0.5in) সরে; ডানে নামে "আমি তোমাকে ভালোবাসি" (25px)
+       13.0s - 14.0s : লেখাগুলো বামে সরে (0.5in); ডান থেকে "কি ব্যবপার" (22px) আসে
+       14.0s - 15.0s : "কি ব্যবপার" বামে (0.5in) সরে
+       15.0s - 16.5s : নিচ থেকে "একম কোন কিছু হয় নাই" (15px) সেন্টারে আসে
+       16.5s - 20.0s : "একম কোন কিছু হয় নাই" বাউন্স করে ওপরে উঠে বামে (0.5in) বসে
+       20.0s - 25.0s : "একম কোন কিছু হয় নাই" বামে দাঁড়ায়; ওপর থেকে স্প্রিং বাউন্সে আসে "কই তোমাদের কে দেখি না"
+       ===================================================================== */
+
+    .play .line-ami-tomake {
+      animation:
+        amiInLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
+        amiJumpUp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 5.0s forwards,
+        amiDropRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) 10.0s forwards,
+        amiShiftHalfInch 0.45s cubic-bezier(0.22, 1, 0.36, 1) 13.0s forwards,
+        amiShoveLeftOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) 14.0s forwards;
+    }
+
+    .play .line-bhalobashi {
+      animation:
+        bhaloInRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards,
+        bhaloJumpUp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 5.0s forwards,
+        bhaloDropRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) 10.0s forwards,
+        bhaloShiftHalfInch 0.45s cubic-bezier(0.22, 1, 0.36, 1) 13.0s forwards,
+        bhaloShoveLeftOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) 14.0s forwards;
+    }
+
+    .play .line-keno {
+      animation:
+        kenoRiseUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 5.15s forwards,
+        kenoMoveHalfInchLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) 10.0s forwards,
+        kenoShoveLeftOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) 13.0s forwards;
+    }
+
+    .play .line-ki-bebapar {
+      animation:
+        kiEnterRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) 13.0s forwards,
+        kiMoveHalfInchLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) 14.0s forwards,
+        kiShoveLeftOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) 15.05s forwards;
+    }
+
+    .play .line-ekdom-kisu-nai {
+      animation:
+        ekdomRiseCenter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 15.05s forwards,
+        ekdomBounceUpHalfInch 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 16.6s forwards,
+        ekdomStandLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) 20.0s forwards;
+    }
+
+    .play .line-koi-tomader {
+      animation:
+        koiSpringBounce 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 20.1s forwards;
+    }
+
+    /* Step 1: 0s - 5s */
+    @keyframes amiInLeft {
+      0% { opacity: 0; left: calc(50% - 140px); top: 50%; transform: translate(-50%, -50%); }
+      100% { opacity: 1; left: calc(50% - 75px); top: 50%; transform: translate(-50%, -50%); }
+    }
+    @keyframes bhaloInRight {
+      0% { opacity: 0; left: calc(50% + 140px); top: 50%; transform: translate(-50%, -50%); }
+      100% { opacity: 1; left: calc(50% + 75px); top: 50%; transform: translate(-50%, -50%); }
+    }
+
+    /* Step 2: 5s - 10s */
+    @keyframes amiJumpUp {
+      0% { opacity: 1; left: calc(50% - 75px); top: 50%; transform: translate(-50%, -50%); }
+      40% { opacity: 1; left: calc(50% - 75px); top: 20%; transform: translate(-50%, -50%); }
+      100% { opacity: 1; left: calc(50% - 75px); top: 26%; transform: translate(-50%, -50%); }
+    }
+    @keyframes bhaloJumpUp {
+      0% { opacity: 1; left: calc(50% + 75px); top: 50%; transform: translate(-50%, -50%); }
+      40% { opacity: 1; left: calc(50% + 75px); top: 20%; transform: translate(-50%, -50%); }
+      100% { opacity: 1; left: calc(50% + 75px); top: 26%; transform: translate(-50%, -50%); }
+    }
+    @keyframes kenoRiseUp {
+      0% { opacity: 0; left: 50%; top: 85%; transform: translate(-50%, -50%); }
+      100% { opacity: 1; left: 50%; top: 54%; transform: translate(-50%, -50%); }
+    }
+
+    /* Step 3: 10s - 13s */
+    @keyframes kenoMoveHalfInchLeft {
+      0% { opacity: 1; left: 50%; top: 54%; transform: translate(-50%, -50%); }
+      100% { opacity: 1; left: 0.5in; top: 52%; transform: translate(0, -50%); }
+    }
+    @keyframes amiDropRight {
+      0% { opacity: 1; left: calc(50% - 75px); top: 26%; transform: translate(-50%, -50%); }
+      100% { opacity: 1; left: calc(0.5in + 120px); top: 52%; transform: translate(0, -50%); }
+    }
+    @keyframes bhaloDropRight {
+      0% { opacity: 1; left: calc(50% + 75px); top: 26%; transform: translate(-50%, -50%); }
+      100% { opacity: 1; left: calc(0.5in + 245px); top: 52%; transform: translate(0, -50%); }
+    }
+
+    /* Step 4: 13s - 14s */
+    @keyframes kenoShoveLeftOut {
+      0% { opacity: 1; left: 0.5in; top: 52%; transform: translate(0, -50%); }
+      100% { opacity: 0; left: -160px; top: 52%; transform: translate(0, -50%); }
+    }
+    @keyframes amiShiftHalfInch {
+      0% { opacity: 1; left: calc(0.5in + 120px); top: 52%; transform: translate(0, -50%); }
+      100% { opacity: 1; left: 0.5in; top: 52%; transform: translate(0, -50%); }
+    }
+    @keyframes bhaloShiftHalfInch {
+      0% { opacity: 1; left: calc(0.5in + 245px); top: 52%; transform: translate(0, -50%); }
+      100% { opacity: 1; left: calc(0.5in + 125px); top: 52%; transform: translate(0, -50%); }
+    }
+    @keyframes kiEnterRight {
+      0% { opacity: 0; left: 108%; top: 52%; transform: translate(0, -50%); }
+      100% { opacity: 1; left: calc(0.5in + 265px); top: 52%; transform: translate(0, -50%); }
+    }
+
+    /* Step 5: 14s - 15s */
+    @keyframes amiShoveLeftOut {
+      0% { opacity: 1; left: 0.5in; top: 52%; transform: translate(0, -50%); }
+      100% { opacity: 0; left: -240px; top: 52%; transform: translate(0, -50%); }
+    }
+    @keyframes bhaloShoveLeftOut {
+      0% { opacity: 1; left: calc(0.5in + 125px); top: 52%; transform: translate(0, -50%); }
+      100% { opacity: 0; left: -160px; top: 52%; transform: translate(0, -50%); }
+    }
+    @keyframes kiMoveHalfInchLeft {
+      0% { opacity: 1; left: calc(0.5in + 265px); top: 52%; transform: translate(0, -50%); }
+      100% { opacity: 1; left: 0.5in; top: 52%; transform: translate(0, -50%); }
+    }
+    @keyframes kiShoveLeftOut {
+      0% { opacity: 1; left: 0.5in; top: 52%; transform: translate(0, -50%); }
+      100% { opacity: 0; left: -220px; top: 52%; transform: translate(0, -50%); }
+    }
+
+    /* Step 6 & 7: 15s - 20s */
+    @keyframes ekdomRiseCenter {
+      0% { opacity: 0; left: 50%; top: 88%; transform: translate(-50%, -50%); }
+      100% { opacity: 1; left: 50%; top: 62%; transform: translate(-50%, -50%); }
+    }
+    @keyframes ekdomBounceUpHalfInch {
+      0% { opacity: 1; left: 50%; top: 62%; transform: translate(-50%, -50%) scale(1); }
+      40% { opacity: 1; left: 0.5in; top: 30%; transform: translate(0, -50%) scale(1.12); }
+      70% { opacity: 1; left: 0.5in; top: 40%; transform: translate(0, -50%) scale(0.96); }
+      100% { opacity: 1; left: 0.5in; top: 36%; transform: translate(0, -50%) scale(1); }
+    }
+
+    /* Step 8: 20s - 25s */
+    @keyframes ekdomStandLeft {
+      0% { opacity: 1; left: 0.5in; top: 36%; transform: translate(0, -50%); }
+      100% { opacity: 1; left: 0.5in; top: 22%; transform: translate(0, -50%); }
+    }
+    @keyframes koiSpringBounce {
+      0% { opacity: 0; left: 50%; top: 8%; transform: translate(-50%, -120px) scale(0.8); }
+      45% { opacity: 1; left: 50%; top: 56%; transform: translate(-50%, -50%) scale(1.08); }
+      70% { opacity: 1; left: 50%; top: 49%; transform: translate(-50%, -50%) scale(0.96); }
+      100% { opacity: 1; left: 50%; top: 52%; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .replay-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+    }
+
+    .replay-btn {
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #ffffff;
+      background: var(--ink);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .replay-btn:hover {
+      background: var(--accent-blue);
+    }
+  </style>
+</head>
+<body>
+  <main class="text-stage play" id="pure-text-stage">
+    <div class="hud-top">
+      <span class="hud-pill" id="step-label">ধাপ ১ (0–5s)</span>
+      <span class="hud-pill" id="timer-label">0.0s / 25.0s</span>
+    </div>
+
+    <div class="line-ami-tomake">আমি তোমাকে</div>
+    <div class="line-bhalobashi">ভালোবাসি</div>
+    <div class="line-keno">কেন ?</div>
+    <div class="line-ki-bebapar">কি ব্যবপার</div>
+    <div class="line-ekdom-kisu-nai">একম কোন কিছু হয় নাই</div>
+    <div class="line-koi-tomader">কই তোমাদের কে দেখি না</div>
+  </main>
+
+  <div class="replay-bar">
+    <button class="replay-btn" id="replay-btn" type="button">আবার চালান (25s)</button>
+  </div>
+
+  <script>
+    const stageEl = document.getElementById('pure-text-stage');
+    const replayBtn = document.getElementById('replay-btn');
+    const stepLabel = document.getElementById('step-label');
     const timerLabel = document.getElementById('timer-label');
 
     let startTime = performance.now();
@@ -7,11 +348,11 @@ tById('step-label');
       if (sec < 5.0) return 'ধাপ ১ (0–5s) • 25px';
       if (sec < 10.0) return 'ধাপ ২ (5–10s) • 30px';
       if (sec < 13.0) return 'ধাপ ৩ (10–13s) • 0.5in বামে';
-      if (sec < 14.0) return 'ধাপ ৪ (13–14s) • 0.5in + কি ব্যবপার';
-      if (sec < 15.0) return 'ধাপ ৫ (14–15s) • 0.5in + SVG লোগো';
+      if (sec < 14.0) return 'ধাপ ৪ (13–14s) • কি ব্যবপার (22px)';
+      if (sec < 15.0) return 'ধাপ ৫ (14–15s) • 0.5in বামে';
       if (sec < 16.5) return 'ধাপ ৬ (15–16.5s) • 15px সেন্টার';
-      if (sec < 20.0) return 'ধাপ ৭ (16.5–20s) • 0.25in ও ডানে আইকন';
-      return 'ধাপ ৮ (20–25s) • স্প্রিং বাউন্স AI লোগো';
+      if (sec < 20.0) return 'ধাপ ৭ (16.5–20s) • বাউন্স ও 0.5in';
+      return 'ধাপ ৮ (20–25s) • স্প্রিং বাউন্স';
     }
 
     function tick() {
@@ -21,14 +362,14 @@ tById('step-label');
       requestAnimationFrame(tick);
     }
 
-    function restartScene1() {
-      sceneCard.classList.remove('play');
-      void sceneCard.offsetWidth;
-      sceneCard.classList.add('play');
+    function restart() {
+      stageEl.classList.remove('play');
+      void stageEl.offsetWidth;
+      stageEl.classList.add('play');
       startTime = performance.now();
     }
 
-    replayBtn.addEventListener('click', restartScene1);
+    replayBtn.addEventListener('click', restart);
     requestAnimationFrame(tick);
   </script>
 </body>
