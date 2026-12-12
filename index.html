@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scene 1 - SVG AI Card & Kinetic Sequence</title>
+  <title>Scene 1 - 15s Kinetic & SVG Logo Sequence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -21,7 +21,7 @@
       --accent-blue: #2563eb;
       --accent-gold: #facc15;
       --accent-rose: #f43f5e;
-      --border-soft: rgba(17, 19, 24, 0.14);
+      --border-soft: rgba(17, 19, 24, 0.16);
     }
 
     html, body {
@@ -43,36 +43,53 @@
       overflow: hidden;
     }
 
-    /* Scene 1 Small Card */
+    /* Scene 1 Card */
     .scene-1-card {
       position: relative;
-      width: min(94vw, 680px);
-      height: min(74vh, 430px);
+      width: min(95vw, 720px);
+      height: min(76vh, 450px);
       background: var(--card-bg);
-      border: 2px solid var(--border-soft);
-      border-radius: 24px;
-      box-shadow: 0 22px 50px rgba(17, 19, 24, 0.12);
+      border: 2.5px solid var(--border-soft);
+      border-radius: 26px;
+      box-shadow: 0 24px 55px rgba(17, 19, 24, 0.13);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .card-badge {
+    .hud-top {
       position: absolute;
       top: 12px;
       left: 14px;
-      font-size: 12px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .card-badge {
+      font-size: 13px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: #eef2ff;
       color: var(--accent-blue);
-      border: 1px solid rgba(37, 99, 235, 0.25);
-      z-index: 10;
+      border: 1.5px solid rgba(37, 99, 235, 0.25);
     }
 
-    /* Kinetic Track inside Card */
+    .timer-badge {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #fef9c3;
+      color: var(--ink);
+      border: 1.5px solid #eab308;
+    }
+
     .kinetic-stage {
       position: relative;
       width: 100%;
@@ -83,22 +100,22 @@
       overflow: hidden;
     }
 
-    /* Group A: "আমি তোমাকে" + [SVG AI Icon] + "ভালোবাসি" (15/15 size) */
+    /* Group A: "আমি তোমাকে" + [SVG AI Icon] + "ভালোবাসি" (15+10 = 25px) */
     .love-group {
       position: absolute;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      font-size: 15px;
-      line-height: 15px;
+      gap: 12px;
+      font-size: 25px;
+      line-height: 25px;
       font-weight: 700;
       white-space: nowrap;
       will-change: transform, opacity;
     }
 
-    .txt-left-15,
-    .txt-right-15,
+    .txt-left-25,
+    .txt-right-25,
     .svg-ai-card-icon {
       display: inline-flex;
       align-items: center;
@@ -107,151 +124,201 @@
     }
 
     .svg-ai-card-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1.5px solid var(--accent-gold);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.24);
       flex-shrink: 0;
     }
 
-    /* Group B: "কেন ?" (20/20 size) */
+    /* Group B: "কেন ?" (20+10 = 30px) */
     .keno-group {
       position: absolute;
-      font-size: 20px;
-      line-height: 20px;
+      font-size: 30px;
+      line-height: 30px;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 6px 14px;
+      border-radius: 10px;
       background: #fef9c3;
-      border: 1.5px solid #eab308;
+      border: 2px solid #eab308;
       opacity: 0;
       white-space: nowrap;
       will-change: transform, opacity;
     }
 
-    /* Group C: "কি ব্যবপার" (12/12 size) */
+    /* Group C: "কি ব্যবপার" (12+10 = 22px) */
     .ki-bebapar-group {
       position: absolute;
-      font-size: 12px;
-      line-height: 12px;
+      font-size: 22px;
+      line-height: 22px;
       font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
       background: #ffe4e6;
       color: #be123c;
-      border: 1.5px solid #fb7185;
+      border: 2px solid #fb7185;
       opacity: 0;
       white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    /* Group D: Final Right Drop SVG Circle Logo */
+    .logo-circle-drop {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      border: 3px solid var(--accent-gold);
+      box-shadow: 0 14px 30px rgba(30, 58, 138, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
       will-change: transform, opacity;
     }
 
     /* =====================================================================
-       ANIMATION TIMELINE (Total ~ 7.6s loop, replayable via button)
+       15-SECOND MASTER TIMELINE
+       Step 1: 0.0s -> 5.0s  (5s)
+       Step 2: 5.0s -> 10.0s (5s)
+       Step 3: 10.0s -> 13.0s (3s)
+       Step 4: 13.0s -> 14.0s (1s)
+       Step 5: 14.0s -> 15.0s (1s)
        ===================================================================== */
 
-    /* 1. Initial entry: "আমি তোমাকে" + SVG AI Icon + "ভালোবাসি" */
-    .play .txt-left-15 {
-      animation: inLeft15 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
-                 jumpUpTop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.45s forwards,
-                 dropRight15 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2.75s forwards,
-                 shoveLeftAll 0.55s cubic-bezier(0.22, 1, 0.36, 1) 4.15s forwards;
+    .play .txt-left-25 {
+      animation:
+        inLeft25 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
+        jumpUpTop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 5.0s forwards,
+        dropRight25 0.5s cubic-bezier(0.22, 1, 0.36, 1) 10.0s forwards,
+        shoveLeftPartial1 0.45s cubic-bezier(0.22, 1, 0.36, 1) 13.0s forwards,
+        shoveLeftPartial2 0.45s cubic-bezier(0.22, 1, 0.36, 1) 14.0s forwards;
     }
 
     .play .svg-ai-card-icon {
-      animation: popIconAi 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s forwards,
-                 jumpUpTop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.45s forwards,
-                 dropRight15 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2.75s forwards,
-                 shoveLeftAll 0.55s cubic-bezier(0.22, 1, 0.36, 1) 4.15s forwards;
+      animation:
+        popIconAi 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s forwards,
+        jumpUpTop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 5.0s forwards,
+        dropRight25 0.5s cubic-bezier(0.22, 1, 0.36, 1) 10.0s forwards,
+        shoveLeftPartial1 0.45s cubic-bezier(0.22, 1, 0.36, 1) 13.0s forwards,
+        shoveLeftPartial2 0.45s cubic-bezier(0.22, 1, 0.36, 1) 14.0s forwards;
     }
 
-    .play .txt-right-15 {
-      animation: inRight15 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards,
-                 jumpUpTop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.45s forwards,
-                 dropRight15 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2.75s forwards,
-                 shoveLeftAll 0.55s cubic-bezier(0.22, 1, 0.36, 1) 4.15s forwards;
+    .play .txt-right-25 {
+      animation:
+        inRight25 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards,
+        jumpUpTop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 5.0s forwards,
+        dropRight25 0.5s cubic-bezier(0.22, 1, 0.36, 1) 10.0s forwards,
+        shoveLeftPartial1 0.45s cubic-bezier(0.22, 1, 0.36, 1) 13.0s forwards,
+        shoveLeftPartial2 0.45s cubic-bezier(0.22, 1, 0.36, 1) 14.0s forwards;
     }
 
-    /* 2. "কেন ?" (20/20) comes up from bottom, then jumps left */
     .play .keno-group {
-      animation: riseFromBottom20 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards,
-                 shiftLeftKeno 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.75s forwards,
-                 shoveLeftAll 0.55s cubic-bezier(0.22, 1, 0.36, 1) 4.15s forwards;
+      animation:
+        riseFromBottom30 0.5s cubic-bezier(0.22, 1, 0.36, 1) 5.15s forwards,
+        shiftLeftKeno 0.5s cubic-bezier(0.22, 1, 0.36, 1) 10.0s forwards,
+        shoveLeftKenoPartial1 0.45s cubic-bezier(0.22, 1, 0.36, 1) 13.0s forwards,
+        shoveLeftKenoPartial2 0.45s cubic-bezier(0.22, 1, 0.36, 1) 14.0s forwards;
     }
 
-    /* 3. "কি ব্যবপার" (12/12) enters from right as others are shoved left, then pushed out left */
     .play .ki-bebapar-group {
-      animation: enterFromRight12 0.5s cubic-bezier(0.22, 1, 0.36, 1) 4.25s forwards,
-                 pushOutLeft12 0.6s cubic-bezier(0.22, 1, 0.36, 1) 5.85s forwards;
+      animation:
+        enterFromRight22 0.45s cubic-bezier(0.22, 1, 0.36, 1) 13.05s forwards,
+        pushLeftKeepEdge22 0.45s cubic-bezier(0.22, 1, 0.36, 1) 14.0s forwards;
     }
 
-    @keyframes inLeft15 {
-      0% { opacity: 0; transform: translate(-45px, 0) scale(0.85); }
+    .play .logo-circle-drop {
+      animation:
+        dropLogoRight 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 14.05s forwards;
+    }
+
+    /* Step 1 Keyframes */
+    @keyframes inLeft25 {
+      0% { opacity: 0; transform: translate(-50px, 0) scale(0.85); }
       100% { opacity: 1; transform: translate(0, 0) scale(1); }
     }
-
     @keyframes popIconAi {
       0% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
       100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
-
-    @keyframes inRight15 {
-      0% { opacity: 0; transform: translate(45px, 0) scale(0.85); }
+    @keyframes inRight25 {
+      0% { opacity: 0; transform: translate(50px, 0) scale(0.85); }
       100% { opacity: 1; transform: translate(0, 0) scale(1); }
     }
 
-    /* Sudden jump up */
+    /* Step 2 Keyframes (5.0s) */
     @keyframes jumpUpTop {
       0% { opacity: 1; transform: translate(0, 0) scale(1); }
-      35% { opacity: 1; transform: translate(0, -118px) scale(1.06); }
-      100% { opacity: 1; transform: translate(0, -92px) scale(1); }
+      40% { opacity: 1; transform: translate(0, -125px) scale(1.06); }
+      100% { opacity: 1; transform: translate(0, -96px) scale(1); }
+    }
+    @keyframes riseFromBottom30 {
+      0% { opacity: 0; transform: translate(0, 130px) scale(0.9); }
+      100% { opacity: 1; transform: translate(0, 20px) scale(1); }
     }
 
-    /* Rise "কেন ?" (20/20) from bottom */
-    @keyframes riseFromBottom20 {
-      0% { opacity: 0; transform: translate(0, 120px) scale(0.9); }
-      100% { opacity: 1; transform: translate(0, 18px) scale(1); }
-    }
-
-    /* Sudden "কেন ?" shifts left, while "আমি তোমাকে [icon] ভালোবাসি" drops down to its right */
+    /* Step 3 Keyframes (10.0s) */
     @keyframes shiftLeftKeno {
-      0% { opacity: 1; transform: translate(0, 18px); }
-      100% { opacity: 1; transform: translate(-125px, 10px); }
+      0% { opacity: 1; transform: translate(0, 20px); }
+      100% { opacity: 1; transform: translate(-185px, 8px); }
+    }
+    @keyframes dropRight25 {
+      0% { opacity: 1; transform: translate(0, -96px); }
+      100% { opacity: 1; transform: translate(75px, 8px); }
     }
 
-    @keyframes dropRight15 {
-      0% { opacity: 1; transform: translate(0, -92px); }
-      100% { opacity: 1; transform: translate(78px, 10px); }
+    /* Step 4 Keyframes (13.0s): Shove left, keeping partial text visible on left edge */
+    @keyframes shoveLeftKenoPartial1 {
+      0% { opacity: 1; transform: translate(-185px, 8px); }
+      100% { opacity: 0.92; transform: translate(-340px, 8px); }
+    }
+    @keyframes shoveLeftPartial1 {
+      0% { opacity: 1; transform: translate(75px, 8px); }
+      100% { opacity: 1; transform: translate(-195px, 8px); }
+    }
+    @keyframes enterFromRight22 {
+      0% { opacity: 0; transform: translate(280px, 8px); }
+      100% { opacity: 1; transform: translate(115px, 8px); }
     }
 
-    /* Sudden shove pushes all existing text further left off-card */
-    @keyframes shoveLeftAll {
-      0% { opacity: 1; }
-      100% { opacity: 0; transform: translateX(-480px); }
+    /* Step 5 Keyframes (14.0s): Push left keeping partial text visible + SVG Circle Logo drops on right */
+    @keyframes shoveLeftKenoPartial2 {
+      0% { opacity: 0.92; transform: translate(-340px, 8px); }
+      100% { opacity: 0.55; transform: translate(-395px, 8px); }
+    }
+    @keyframes shoveLeftPartial2 {
+      0% { opacity: 1; transform: translate(-195px, 8px); }
+      100% { opacity: 0.85; transform: translate(-310px, 8px); }
+    }
+    @keyframes pushLeftKeepEdge22 {
+      0% { opacity: 1; transform: translate(115px, 8px); }
+      100% { opacity: 0.95; transform: translate(-255px, 8px); }
+    }
+    @keyframes dropLogoRight {
+      0% { opacity: 0; transform: translate(135px, -180px) scale(0.75) rotate(-18deg); }
+      70% { opacity: 1; transform: translate(135px, 14px) scale(1.06) rotate(4deg); }
+      100% { opacity: 1; transform: translate(135px, 4px) scale(1) rotate(0deg); }
     }
 
-    /* "কি ব্যবপার" (12/12) enters from right */
-    @keyframes enterFromRight12 {
-      0% { opacity: 0; transform: translate(260px, 0); }
-      100% { opacity: 1; transform: translate(20px, 0); }
-    }
-
-    /* After a pause, "কি ব্যবপার" is pushed away to the left */
-    @keyframes pushOutLeft12 {
-      0% { opacity: 1; transform: translate(20px, 0); }
-      100% { opacity: 0; transform: translate(-460px, 0); }
-    }
-
-    /* SVG AI Spark Pulse */
+    /* SVG Sparkle & Ring Motion */
     .play .ai-spark {
       transform-origin: center;
       animation: aiPulse 1.4s ease-in-out infinite alternate;
     }
-
     @keyframes aiPulse {
-      0% { transform: scale(0.85) rotate(0deg); opacity: 0.8; }
-      100% { transform: scale(1.15) rotate(15deg); opacity: 1; }
+      0% { transform: scale(0.85) rotate(0deg); opacity: 0.85; }
+      100% { transform: scale(1.18) rotate(16deg); opacity: 1; }
+    }
+
+    .play .logo-ring-spin {
+      transform-origin: 48px 48px;
+      animation: ringSpin 6s linear infinite;
+    }
+    @keyframes ringSpin {
+      to { transform: rotate(360deg); }
     }
 
     .replay-bar {
@@ -263,8 +330,8 @@
     }
 
     .replay-btn {
-      padding: 8px 18px;
-      font-size: 13px;
+      padding: 9px 20px;
+      font-size: 14px;
       font-weight: 700;
       font-family: inherit;
       color: #ffffff;
@@ -283,48 +350,81 @@
 <body>
   <main class="viewport">
     <section class="scene-1-card play" id="scene-1" aria-label="Scene 1 Animation">
-      <div class="card-badge">সিন - 1</div>
+      <div class="hud-top">
+        <span class="card-badge" id="step-label">ধাপ ১ (5s)</span>
+        <span class="timer-badge" id="timer-label">0.0s / 15.0s</span>
+      </div>
 
-      <div class="kinetic-stage" id="kinetic-stage">
-        <!-- আমি তোমাকে + [SVG Card AI Animation Icon] + ভালোবাসি (15/15) -->
+      <div class="kinetic-stage">
+        <!-- আমি তোমাকে + [SVG Card AI Animation Icon] + ভালোবাসি (25px) -->
         <div class="love-group">
-          <span class="txt-left-15">আমি তোমাকে</span>
+          <span class="txt-left-25">আমি তোমাকে</span>
 
           <span class="svg-ai-card-icon" aria-label="AI Animation Icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
               <rect x="3" y="4" width="18" height="16" rx="3" stroke="#FACC15" stroke-width="1.8" fill="#1E293B"/>
               <path class="ai-spark" d="M12 7.5L13.2 10.8L16.5 12L13.2 13.2L12 16.5L10.8 13.2L7.5 12L10.8 10.8L12 7.5Z" fill="#38BDF8"/>
               <circle cx="17.5" cy="7.5" r="1.2" fill="#FACC15"/>
             </svg>
           </span>
 
-          <span class="txt-right-15">ভালোবাসি</span>
+          <span class="txt-right-25">ভালোবাসি</span>
         </div>
 
-        <!-- কেন ? (20/20) -->
+        <!-- কেন ? (30px) -->
         <div class="keno-group">কেন ?</div>
 
-        <!-- কি ব্যবপার (12/12) -->
+        <!-- কি ব্যবপার (22px) -->
         <div class="ki-bebapar-group">কি ব্যবপার</div>
+
+        <!-- Final SVG Circle Logo (Drops from top-right in Step 5) -->
+        <div class="logo-circle-drop" aria-label="SVG Circle Logo">
+          <svg width="82" height="82" viewBox="0 0 96 96" fill="none">
+            <circle class="logo-ring-spin" cx="48" cy="48" r="38" stroke="#FACC15" stroke-width="2.5" stroke-dasharray="8 6"/>
+            <circle cx="48" cy="48" r="28" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M48 30L52.2 43.8L66 48L52.2 52.2L48 66L43.8 52.2L30 48L43.8 43.8L48 30Z" fill="#FACC15"/>
+          </svg>
+        </div>
       </div>
     </section>
   </main>
 
   <div class="replay-bar">
-    <button class="replay-btn" id="replay-btn" type="button">সিন - 1 আবার চালান</button>
+    <button class="replay-btn" id="replay-btn" type="button">আবার চালান (15s)</button>
   </div>
 
   <script>
     const sceneCard = document.getElementById('scene-1');
     const replayBtn = document.getElementById('replay-btn');
+    const stepLabel = document.getElementById('step-label');
+    const timerLabel = document.getElementById('timer-label');
+
+    let startTime = performance.now();
+
+    function getStepText(sec) {
+      if (sec < 5.0) return 'ধাপ ১ (5s) • 25px';
+      if (sec < 10.0) return 'ধাপ ২ (5s) • 30px';
+      if (sec < 13.0) return 'ধাপ ৩ (3s) • 25px';
+      if (sec < 14.0) return 'ধাপ ৪ (1s) • 22px';
+      return 'ধাপ ৫ (1s) • SVG লোগো';
+    }
+
+    function tick() {
+      const elapsed = Math.min((performance.now() - startTime) / 1000, 15.0);
+      timerLabel.textContent = `${elapsed.toFixed(1)}s / 15.0s`;
+      stepLabel.textContent = getStepText(elapsed);
+      requestAnimationFrame(tick);
+    }
 
     function restartScene1() {
       sceneCard.classList.remove('play');
       void sceneCard.offsetWidth;
       sceneCard.classList.add('play');
+      startTime = performance.now();
     }
 
     replayBtn.addEventListener('click', restartScene1);
+    requestAnimationFrame(tick);
   </script>
 </body>
 </html>
